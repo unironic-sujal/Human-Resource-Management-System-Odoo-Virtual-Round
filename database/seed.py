@@ -22,7 +22,13 @@ def init_database():
     for statement in sql.split(';'):
         stmt = statement.strip()
         if stmt:
-            cursor.execute(stmt)
+            try:
+                cursor.execute(stmt)
+            except mysql.connector.errors.ProgrammingError as e:
+                if e.errno == 1050 or e.errno == 1061:  # table/index already exists
+                    pass
+                else:
+                    raise
 
     conn.commit()
     cursor.close()

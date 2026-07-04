@@ -1,5 +1,6 @@
 import logging
 from flask import Blueprint, request, jsonify, make_response
+from config import Config
 from models.user import UserModel
 from utils.validators import validate_email, validate_password, validate_name, validate_phone
 from utils.password import hash_password, check_password, generate_temp_password
@@ -60,7 +61,6 @@ def register():
         return jsonify({'errors': {'email': 'An account with this email already exists'}}), 409
 
     # create company if first registration
-    from config import Config
     company = execute_query(
         "SELECT id FROM companies WHERE code = %s", (Config.COMPANY_CODE,), fetch_one=True
     )

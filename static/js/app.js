@@ -15,7 +15,10 @@ function apiFetch(url, options) {
         credentials: 'same-origin'
     }).then(function (resp) {
         if (resp.status === 401) {
-            window.location.href = '/login';
+            var path = window.location.pathname;
+            if (path !== '/login' && path !== '/register') {
+                window.location.href = '/login';
+            }
             return Promise.reject({ error: 'Session expired' });
         }
         return resp.json().then(function (data) {
@@ -92,9 +95,13 @@ function debounce(fn, delay) {
 
 
 document.addEventListener('DOMContentLoaded', function () {
+    var path = window.location.pathname;
+    var isAuthPage = (path === '/login' || path === '/register');
     initAvatarDropdown();
     initNavActive();
-    loadUserInfo();
+    if (!isAuthPage) {
+        loadUserInfo();
+    }
 });
 
 
