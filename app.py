@@ -1,6 +1,6 @@
 import os
 import logging
-from flask import Flask, g, request, make_response
+from flask import Flask, send_from_directory
 from config import Config
 
 logging.basicConfig(
@@ -15,6 +15,29 @@ app.config['MAX_CONTENT_LENGTH'] = Config.MAX_CONTENT_LENGTH
 os.makedirs(os.path.join(Config.UPLOAD_FOLDER, 'avatars'), exist_ok=True)
 os.makedirs(os.path.join(Config.UPLOAD_FOLDER, 'logos'), exist_ok=True)
 os.makedirs(os.path.join(Config.UPLOAD_FOLDER, 'documents'), exist_ok=True)
+
+from routes.auth import auth_bp
+from routes.employees import employees_bp
+from routes.attendance import attendance_bp
+from routes.leave import leave_bp
+from routes.salary import salary_bp
+from routes.pages import pages_bp
+
+app.register_blueprint(auth_bp)
+app.register_blueprint(employees_bp)
+app.register_blueprint(attendance_bp)
+app.register_blueprint(leave_bp)
+app.register_blueprint(salary_bp)
+app.register_blueprint(pages_bp)
+
+
+@app.route('/uploads/<path:filename>')
+def serve_upload(filename):
+    return send_from_directory(
+        Config.UPLOAD_FOLDER, filename,
+        max_age=3600,
+        conditional=True
+    )
 
 
 @app.after_request

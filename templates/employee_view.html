@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Employee Detail - HRMS{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/profile.css">{% endblock %}
+
+{% block content %}
+<div class="profile-wrap" id="employeeViewWrap">
+    <div class="page-header">
+        <a href="/dashboard" class="btn btn-secondary btn-sm">&larr; Back</a>
+    </div>
+
+    <div class="profile-header" id="empViewHeader">
+        <div class="profile-avatar-section">
+            <div class="profile-avatar">
+                <img src="/static/img/default-avatar.svg" alt="Avatar" id="evAvatarImg">
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="evName">Loading...</h1>
+                <div class="profile-meta">
+                    <span class="meta-item" id="evLoginId"></span>
+                    <span class="meta-item" id="evEmail"></span>
+                    <span class="meta-item" id="evPhone"></span>
+                </div>
+            </div>
+        </div>
+        <div class="profile-job-info">
+            <div class="job-detail">
+                <span class="job-label">Department</span>
+                <span class="job-value" id="evDept">-</span>
+            </div>
+            <div class="job-detail">
+                <span class="job-label">Position</span>
+                <span class="job-value" id="evPosition">-</span>
+            </div>
+            <div class="job-detail">
+                <span class="job-label">Location</span>
+                <span class="job-value" id="evLocation">-</span>
+            </div>
+            <div class="job-detail">
+                <span class="job-label">Status</span>
+                <span class="job-value" id="evStatus"><span class="status-dot offline"></span> -</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs" id="evTabs">
+        <button class="tab-btn active" data-tab="ev-resume">Resume</button>
+        <button class="tab-btn" data-tab="ev-private" id="evPrivateTab" style="display:none;">Private Info</button>
+    </div>
+
+    <div class="tab-content active" id="tab-ev-resume">
+        <div class="resume-grid">
+            <div class="resume-left">
+                <div class="resume-section">
+                    <h3 class="section-title">About</h3>
+                    <p class="field-display" id="evAbout">-</p>
+                </div>
+                <div class="resume-section">
+                    <h3 class="section-title">What I love about my job</h3>
+                    <p class="field-display" id="evLoveJob">-</p>
+                </div>
+            </div>
+            <div class="resume-right">
+                <div class="resume-section">
+                    <h3 class="section-title">Skills</h3>
+                    <div class="tag-list" id="evSkills"></div>
+                </div>
+                <div class="resume-section">
+                    <h3 class="section-title">Certifications</h3>
+                    <div class="cert-list" id="evCerts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-ev-private">
+        <div class="private-grid">
+            <div class="info-column">
+                <h3 class="section-title">Personal Details</h3>
+                <div class="info-row"><span class="info-label">Date of Joining</span><span class="info-value" id="evJoinDate">-</span></div>
+                <div class="info-row"><span class="info-label">Nationality</span><span class="info-value" id="evNationality">-</span></div>
+                <div class="info-row"><span class="info-label">Gender</span><span class="info-value" id="evGender">-</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var EMP_ID = {{ employee_id }};
+</script>
+<script src="/static/js/employee_view.js"></script>
+{% endblock %}
