@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}My Profile - HRMS{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/profile.css">
+{% endblock %}
+
+{% block content %}
+<div class="profile-wrap" id="profileWrap">
+    <div class="profile-header" id="profileHeader">
+        <div class="profile-avatar-section">
+            <div class="profile-avatar" id="profileAvatar">
+                <img src="/static/img/default-avatar.svg" alt="Avatar" id="profileAvatarImg">
+                <label class="avatar-edit" id="avatarEditBtn" title="Change photo">
+                    &#9998;
+                    <input type="file" id="avatarUpload" accept=".png,.jpg,.jpeg,.webp" hidden>
+                </label>
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="profileName">Loading...</h1>
+                <div class="profile-meta">
+                    <span class="meta-item" id="profileLoginId"></span>
+                    <span class="meta-item" id="profileEmail"></span>
+                    <span class="meta-item" id="profilePhone"></span>
+                </div>
+            </div>
+        </div>
+        <div class="profile-job-info">
+            <div class="job-detail">
+                <span class="job-label">Company</span>
+                <span class="job-value" id="profileCompany">-</span>
+            </div>
+            <div class="job-detail">
+                <span class="job-label">Department</span>
+                <span class="job-value" id="profileDepartment">-</span>
+            </div>
+            <div class="job-detail">
+                <span class="job-label">Manager</span>
+                <span class="job-value" id="profileManager">-</span>
+            </div>
+            <div class="job-detail">
+                <span class="job-label">Location</span>
+                <span class="job-value" id="profileLocation">-</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs" id="profileTabs">
+        <button class="tab-btn active" data-tab="resume">Resume</button>
+        <button class="tab-btn" data-tab="private">Private Info</button>
+        <button class="tab-btn" data-tab="salary" id="salaryTab" style="display:none;">Salary Info</button>
+        <button class="tab-btn" data-tab="security">Security</button>
+    </div>
+
+    <!-- Resume Tab -->
+    <div class="tab-content active" id="tab-resume">
+        <div class="resume-grid">
+            <div class="resume-left">
+                <div class="resume-section">
+                    <h3 class="section-title">About</h3>
+                    <div class="editable-field" id="aboutField">
+                        <p class="field-display" id="aboutDisplay">-</p>
+                        <textarea class="form-input field-edit" id="aboutEdit" rows="4" style="display:none;"></textarea>
+                        <button class="btn btn-sm btn-secondary edit-toggle" data-field="about">Edit</button>
+                    </div>
+                </div>
+                <div class="resume-section">
+                    <h3 class="section-title">What I love about my job</h3>
+                    <div class="editable-field" id="loveJobField">
+                        <p class="field-display" id="loveJobDisplay">-</p>
+                        <textarea class="form-input field-edit" id="loveJobEdit" rows="3" style="display:none;"></textarea>
+                        <button class="btn btn-sm btn-secondary edit-toggle" data-field="love_about_job">Edit</button>
+                    </div>
+                </div>
+                <div class="resume-section">
+                    <h3 class="section-title">My interests and hobbies</h3>
+                    <div class="editable-field" id="hobbiesField">
+                        <p class="field-display" id="hobbiesDisplay">-</p>
+                        <textarea class="form-input field-edit" id="hobbiesEdit" rows="3" style="display:none;"></textarea>
+                        <button class="btn btn-sm btn-secondary edit-toggle" data-field="interests_hobbies">Edit</button>
+                    </div>
+                </div>
+            </div>
+            <div class="resume-right">
+                <div class="resume-section">
+                    <h3 class="section-title">Skills</h3>
+                    <div class="tag-list" id="skillsList"></div>
+                    <div class="add-item-row">
+                        <input type="text" class="form-input form-input-sm" id="newSkillInput" placeholder="Add a skill...">
+                        <button class="btn btn-sm btn-primary" id="addSkillBtn">+ Add</button>
+                    </div>
+                </div>
+                <div class="resume-section">
+                    <h3 class="section-title">Certifications</h3>
+                    <div class="cert-list" id="certsList"></div>
+                    <div class="add-item-row">
+                        <input type="text" class="form-input form-input-sm" id="newCertInput" placeholder="Add certification...">
+                        <button class="btn btn-sm btn-primary" id="addCertBtn">+ Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Info Tab -->
+    <div class="tab-content" id="tab-private">
+        <div class="private-grid">
+            <div class="info-column">
+                <h3 class="section-title">Personal Details</h3>
+                <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-value" id="pvDob">-</span></div>
+                <div class="info-row"><span class="info-label">Residing Address</span><span class="info-value" id="pvAddress">-</span></div>
+                <div class="info-row"><span class="info-label">Nationality</span><span class="info-value" id="pvNationality">-</span></div>
+                <div class="info-row"><span class="info-label">Personal Email</span><span class="info-value" id="pvPersonalEmail">-</span></div>
+                <div class="info-row"><span class="info-label">Gender</span><span class="info-value" id="pvGender">-</span></div>
+                <div class="info-row"><span class="info-label">Marital Status</span><span class="info-value" id="pvMarital">-</span></div>
+                <div class="info-row"><span class="info-label">Date of Joining</span><span class="info-value" id="pvJoinDate">-</span></div>
+            </div>
+            <div class="info-column">
+                <h3 class="section-title">Bank Details</h3>
+                <div class="info-row"><span class="info-label">Account Number</span><span class="info-value" id="pvBankAccount">-</span></div>
+                <div class="info-row"><span class="info-label">Bank Name</span><span class="info-value" id="pvBankName">-</span></div>
+                <div class="info-row"><span class="info-label">IFSC Code</span><span class="info-value" id="pvIfsc">-</span></div>
+                <div class="info-row"><span class="info-label">PAN No</span><span class="info-value" id="pvPan">-</span></div>
+                <div class="info-row"><span class="info-label">UAN No</span><span class="info-value" id="pvUan">-</span></div>
+                <div class="info-row"><span class="info-label">Emp Code</span><span class="info-value" id="pvEmpCode">-</span></div>
+            </div>
+        </div>
+        <div class="edit-private-section" id="editPrivateSection">
+            <button class="btn btn-secondary" id="editPrivateBtn">Edit Private Info</button>
+        </div>
+    </div>
+
+    <!-- Salary Info Tab (Admin only) -->
+    <div class="tab-content" id="tab-salary">
+        <div id="salaryContent">
+            <div class="page-loader"><div class="spinner"></div></div>
+        </div>
+    </div>
+
+    <!-- Security Tab -->
+    <div class="tab-content" id="tab-security">
+        <div class="security-section">
+            <h3 class="section-title">Change Password</h3>
+            <form id="changePwdForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="currentPwd">Current Password</label>
+                    <input type="password" class="form-input" id="currentPwd" autocomplete="current-password">
+                    <p class="form-error" id="currentPwdError"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="newPwd">New Password</label>
+                    <input type="password" class="form-input" id="newPwd" autocomplete="new-password">
+                    <p class="form-error" id="newPwdError"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="confirmNewPwd">Confirm New Password</label>
+                    <input type="password" class="form-input" id="confirmNewPwd" autocomplete="new-password">
+                    <p class="form-error" id="confirmNewPwdError"></p>
+                </div>
+                <button type="submit" class="btn btn-primary" id="changePwdBtn">Update Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/profile.js"></script>
+{% endblock %}
