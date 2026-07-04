@@ -25,28 +25,51 @@
 .auth-logo {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.875rem;
     margin-bottom: 2rem;
 }
 
 .logo-mark {
-    width: 44px;
-    height: 44px;
-    background: var(--accent);
-    border-radius: var(--radius-md);
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #7c6aff 0%, #4ca8ff 100%);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    font-size: var(--font-md);
+    font-weight: 800;
+    font-size: 15px;
     color: white;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(108, 99, 255, 0.35), 0 0 0 1px rgba(108, 99, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+.logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 50%);
+    border-radius: inherit;
 }
 
 .logo-label {
-    font-size: var(--font-base);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.logo-label-brand {
+    font-size: var(--font-md);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+.logo-label-sub {
+    font-size: 11px;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .auth-title {
