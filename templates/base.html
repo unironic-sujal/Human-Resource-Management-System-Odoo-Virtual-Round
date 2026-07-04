@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HRMS - Human Resource Management System for Odoo India">
+    <title>{% block title %}HRMS{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    {% if show_nav is not defined or show_nav %}
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-left">
+            <a href="/dashboard" class="nav-logo" id="navLogo">
+                <span class="logo-text" id="companyName">HRMS</span>
+            </a>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link {% if active_page == 'employees' %}active{% endif %}" id="navEmployees">Employees</a>
+                <a href="/attendance" class="nav-link {% if active_page == 'attendance' %}active{% endif %}" id="navAttendance">Attendance</a>
+                <a href="/time-off" class="nav-link {% if active_page == 'timeoff' %}active{% endif %}" id="navTimeOff">Time Off</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-status" id="navStatusDot">
+                <span class="status-dot offline" id="userStatusDot"></span>
+            </div>
+            <div class="nav-avatar-wrap" id="avatarDropdownTrigger">
+                <div class="nav-avatar" id="navAvatar">
+                    <img src="/static/img/default-avatar.svg" alt="Profile" id="navAvatarImg">
+                </div>
+                <div class="avatar-dropdown" id="avatarDropdown">
+                    <a href="/profile" class="dropdown-item" id="dropdownProfile">My Profile</a>
+                    <button class="dropdown-item logout-btn" id="dropdownLogout">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <main class="main-content" id="mainContent">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
