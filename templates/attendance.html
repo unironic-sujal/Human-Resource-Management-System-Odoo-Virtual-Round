@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Attendance - HRMS{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/attendance.css">{% endblock %}
+
+{% block content %}
+<div class="attendance-wrap" id="attendanceWrap">
+    <div class="page-header">
+        <h1 class="page-title">Attendance</h1>
+        <div class="month-nav">
+            <button class="btn btn-icon btn-secondary" id="prevMonth">&larr;</button>
+            <span class="month-label" id="monthLabel"></span>
+            <button class="btn btn-icon btn-secondary" id="nextMonth">&rarr;</button>
+        </div>
+    </div>
+
+    <div class="attendance-summary" id="attendanceSummary">
+        <div class="summary-card"><span class="summary-val" id="sumPresent">0</span><span class="summary-label">Present</span></div>
+        <div class="summary-card"><span class="summary-val" id="sumAbsent">0</span><span class="summary-label">Absent</span></div>
+        <div class="summary-card"><span class="summary-val" id="sumLeave">0</span><span class="summary-label">On Leave</span></div>
+        <div class="summary-card"><span class="summary-val" id="sumHours">0</span><span class="summary-label">Total Hours</span></div>
+        <div class="summary-card"><span class="summary-val" id="sumExtra">0</span><span class="summary-label">Extra Hours</span></div>
+    </div>
+
+    <div class="attendance-table-wrap" id="myAttendanceTable">
+        <table class="data-table" id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Work Hours</th>
+                    <th>Extra Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTbody"></tbody>
+        </table>
+    </div>
+
+    <div class="admin-section" id="adminTodaySection" style="display:none;">
+        <h2 class="section-title">Today's Activity (All Employees)</h2>
+        <table class="data-table" id="todayTable">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Login ID</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="todayTbody"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/attendance.js"></script>{% endblock %}
