@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - HRMS{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrap" id="dashboardWrap">
+    <div class="page-header">
+        <h1 class="page-title" id="dashboardTitle">Employees</h1>
+        <div class="header-actions">
+            <div class="search-bar">
+                <span class="search-icon">&#128269;</span>
+                <input type="text" class="form-input" id="employeeSearch" placeholder="Search employees...">
+            </div>
+            <button class="btn btn-primary" id="newEmployeeBtn" style="display:none;">
+                + New
+            </button>
+        </div>
+    </div>
+
+    <div class="checkin-widget" id="checkinWidget">
+        <div class="checkin-status">
+            <span class="checkin-label" id="checkinLabel">Not checked in</span>
+            <span class="checkin-timer" id="checkinTimer">00:00:00</span>
+        </div>
+        <div class="checkin-actions">
+            <button class="btn btn-success btn-sm" id="checkInBtn">Check In →</button>
+            <button class="btn btn-secondary btn-sm" id="checkOutBtn" style="display:none;">Check Out →</button>
+        </div>
+    </div>
+
+    <div class="employee-grid" id="employeeGrid">
+        <div class="page-loader" id="gridLoader"><div class="spinner"></div></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="newEmpModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">Add New Employee</h2>
+            <button class="modal-close" id="closeNewEmpModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="newEmpForm" novalidate>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="newEmpFirst">First Name</label>
+                        <input type="text" class="form-input" id="newEmpFirst" required>
+                        <p class="form-error" id="newEmpFirstError"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="newEmpLast">Last Name</label>
+                        <input type="text" class="form-input" id="newEmpLast" required>
+                        <p class="form-error" id="newEmpLastError"></p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="newEmpEmail">Email</label>
+                    <input type="email" class="form-input" id="newEmpEmail" required>
+                    <p class="form-error" id="newEmpEmailError"></p>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="newEmpDept">Department</label>
+                        <input type="text" class="form-input" id="newEmpDept">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="newEmpPosition">Position</label>
+                        <input type="text" class="form-input" id="newEmpPosition">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="newEmpPhone">Phone</label>
+                    <input type="tel" class="form-input" id="newEmpPhone">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelNewEmp">Cancel</button>
+            <button class="btn btn-primary" id="submitNewEmp">Create Employee</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="empCreatedModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">Employee Created</h2>
+            <button class="modal-close" id="closeCreatedModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="created-info">
+                <p>Share these credentials with the new employee:</p>
+                <div class="credential-row">
+                    <span class="cred-label">Login ID:</span>
+                    <span class="cred-value" id="createdEmpId"></span>
+                </div>
+                <div class="credential-row">
+                    <span class="cred-label">Temp Password:</span>
+                    <span class="cred-value" id="createdTempPwd"></span>
+                </div>
+                <p class="cred-note">They will be prompted to change their password on first login.</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="ackCreated">Got it</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
