@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Time Off - HRMS{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/timeoff.css">{% endblock %}
+
+{% block content %}
+<div class="timeoff-wrap" id="timeoffWrap">
+    <div class="page-header">
+        <h1 class="page-title">Time Off</h1>
+        <button class="btn btn-primary" id="requestLeaveBtn">+ Request Leave</button>
+    </div>
+
+    <div class="leave-balance-grid" id="balanceGrid"></div>
+
+    <div class="tabs" id="timeoffTabs">
+        <button class="tab-btn active" data-tab="requests">My Requests</button>
+        <button class="tab-btn" data-tab="pending" id="pendingTab" style="display:none;">Pending Approvals</button>
+        <button class="tab-btn" data-tab="calendar">Calendar</button>
+    </div>
+
+    <div class="tab-content active" id="tab-requests">
+        <div class="request-list" id="requestList"></div>
+    </div>
+
+    <div class="tab-content" id="tab-pending">
+        <div class="pending-list" id="pendingList"></div>
+    </div>
+
+    <div class="tab-content" id="tab-calendar">
+        <div class="calendar-nav">
+            <button class="btn btn-icon btn-secondary" id="calPrev">&larr;</button>
+            <span class="month-label" id="calMonthLabel"></span>
+            <button class="btn btn-icon btn-secondary" id="calNext">&rarr;</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="leaveRequestModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">Request Time Off</h2>
+            <button class="modal-close" id="closeLeaveModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="leaveForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="leaveType">Leave Type</label>
+                    <select class="form-input" id="leaveType" required></select>
+                    <p class="form-error" id="leaveTypeError"></p>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="leaveStart">Start Date</label>
+                        <input type="date" class="form-input" id="leaveStart" required>
+                        <p class="form-error" id="leaveStartError"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="leaveEnd">End Date</label>
+                        <input type="date" class="form-input" id="leaveEnd" required>
+                        <p class="form-error" id="leaveEndError"></p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="leaveReason">Reason (optional)</label>
+                    <textarea class="form-input" id="leaveReason" rows="3" maxlength="500"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelLeave">Cancel</button>
+            <button class="btn btn-primary" id="submitLeave">Submit Request</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/timeoff.js"></script>{% endblock %}
